@@ -2,6 +2,10 @@
 
 This is the current runtime map, not a plan for new abstractions. Prefer existing owners; a new behavior does not automatically need another facade, adapter, or service. See [domain guidance](agents/domain.md) for terminology, decision precedence, and historical specs.
 
+## Kindle chapter navigation
+
+`suwayomi/ui/chapter_scroll.lua` renders chapter rows in KOReader's native `ScrollableContainer` below a fixed title bar. The chapter-menu facade explicitly opts in; other shared menus remain paginated. Row taps and holds still dispatch through the existing menu callbacks. Rebuilds retain a stable chapter-ID anchor and pixel inset, clamped when the list shrinks; an explicit return-to-chapter request takes precedence. Swipes use gesture distance, while hardware page keys remain available. The title and content share one white frame, and cropped row feedback is scoped to the scrolling viewport.
+
 ## Runtime Shape
 
 KOReader loads `_meta.lua` and `main.lua`. The shell registers actions/menus, constructs dependencies, installs controller methods, and attaches disposable FileManager/ReaderUI subscriptions to one process-owned download service. Feature behavior lives under `suwayomi/`.
