@@ -109,6 +109,7 @@ function SuwayomiUI.showChapterMenu(chapter_list, onSelectCallback, onHoldCallba
 
     local menu_options = {
         title = options.title or I18n.t("Suwayomi Chapters"),
+        scrollable = true,
         title_bar_left_icon = options.title_bar_left_icon,
         item_table = SuwayomiUI.buildChapterMenuTable(chapter_list, onSelectCallback, options.empty_text),
         fixed_item_heights = true,
@@ -377,6 +378,7 @@ function SuwayomiUI.updateChapterMenu(menu, options, onSelectCallback, onHoldCal
         title = options.title or menu.title,
         title_bar_left_icon = options.title_bar_left_icon,
         item_table = item_table,
+        scrollable = true,
         itemnumber = options.itemnumber,
         on_title_bar_left_tap = options.on_title_bar_left_tap,
     })

@@ -1,5 +1,10 @@
 # Suwayomi Client for KOReader
 
+> This is the public Kindle-focused fork of [LK4D4/suwayomi.koplugin](https://github.com/LK4D4/suwayomi.koplugin).
+> Chapter lists use vertical swipes and drags instead of a bottom page selector. Tap a chapter or hold it for actions; status refreshes keep the current position.
+> Other menus and cover grids retain upstream navigation. The server API, saved settings and download formats are unchanged.
+
+
 [![Test](https://github.com/LK4D4/suwayomi.koplugin/actions/workflows/test.yml/badge.svg)](https://github.com/LK4D4/suwayomi.koplugin/actions/workflows/test.yml)
 
 Browse manga on your [Suwayomi](https://github.com/Suwayomi/Suwayomi-Server) server, download chapters to your device, and read them offline in KOReader. You can search sources, install extensions, and sync your read/unread state without leaving KOReader.

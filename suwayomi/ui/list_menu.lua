@@ -964,6 +964,24 @@ function ListMenu.startVisibleThumbnailJobs(menu, visible_items)
 end
 
 function ListMenu.updateItems(menu, select_number, no_recalculate_dimen)
+    if menu._suwayomi_scrollable then
+        return require("suwayomi/ui/chapter_scroll").update(menu, {
+            row_height = scaled(80),
+            make_row = function(item, _index, width, height)
+                ListMenu.prepareThumbnail(menu, item)
+                return ListMenuItem:new{
+                    entry = item,
+                    text = getItemText(item),
+                    mandatory = item.mandatory,
+                    dimen = Geom:new{ x = 0, y = 0, w = width, h = height },
+                    menu = menu,
+                    show_parent = menu,
+                    line_color = menu.line_color,
+                }
+            end,
+            visible = function(items) ListMenu.startVisibleThumbnailJobs(menu, items) end,
+        })
+    end
     local old_dimen = menu.dimen and menu.dimen:copy()
     menu.layout = {}
     menu.item_group:clear()
@@ -1112,6 +1130,7 @@ function ListMenu.setViewMode(menu, mode)
 end
 
 function ListMenu.install(menu, options)
+    if options and options.scrollable ~= nil then menu._suwayomi_scrollable = options.scrollable end
     applyViewMode(menu, options and options.view_mode)
     menu._suwayomi_on_view_menu = options and options.on_view_menu
     if menu._suwayomi_on_view_menu and not menu._suwayomi_view_button then
